@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resultados - Scraper PPP</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script>
+    function filterTable() {
+      const q = document.getElementById("q").value.toLowerCase();
+      const rows = document.querySelectorAll("tbody tr");
+      rows.forEach(r => {
+        const txt = r.innerText.toLowerCase();
+        r.style.display = txt.includes(q) ? "" : "none";
+      });
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h1>Resultados</h1>
+      <div class="actions">
+        <a class="linkbtn" href="/scraping">Nuevo</a>
+        <a class="linkbtn" href="/history">Historial</a>
+        {% if run_id %}
+          <a class="linkbtn" href="/export/{{ run_id }}.csv">Exportar CSV</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Resumen</h2>
+      <div class="summary">
+        {% for k, v in summary.items() %}
+          <div class="summary-item">
+            <div class="k">{{ k }}</div>
+            <div class="v">{{ v }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <h2>Datos extraídos ({{ rows|length }})</h2>
+        <input id="q" onkeyup="filterTable()" placeholder="Filtrar en la tabla..." />
+      </div>
+
+      {% if rows|length == 0 %}
+        <p class="muted">No se encontraron elementos con los criterios seleccionados.</p>
+      {% else %}
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Campo</th>
+              <th>Valor</th>
+              <th>Extra</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for r in rows %}
+            <tr>
+              <td>{{ r.field }}</td>
+              <td>{{ r.value }}</td>
+              <td>
+                {% if r.extra %}
+                  <a href="{{ r.extra }}" target="_blank" rel="noreferrer">{{ r.extra }}</a>
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </div>
+
+    <p class="footer muted">Scraper PPP - evidenciable con historial + CSV</p>
+  </div>
+</body>
+</html>

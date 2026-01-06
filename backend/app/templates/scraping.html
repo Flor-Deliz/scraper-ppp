@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scraper PPP (AWS)</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h1>Scraper PPP (AWS)</h1>
+      <div class="actions">
+        <a class="linkbtn" href="/history">Historial</a>
+      </div>
+    </div>
+
+    <p class="muted">
+      Aplicación para prácticas pre-profesionales: ejecuta scraping desde AWS y guarda historial (SQLite) con exportación CSV.
+    </p>
+
+    {% if error %}
+      <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/run" class="card">
+      <label>URL pública</label>
+      <input name="url" placeholder="https://example.com" required />
+
+      <div class="grid">
+        <div>
+          <label>Modo</label>
+          <select name="mode">
+            <option value="generic" selected>Genérico (título, meta, h1/h2, links)</option>
+            <option value="css">Selector CSS (avanzado)</option>
+          </select>
+        </div>
+        <div>
+          <label>Selector CSS (solo si usas modo CSS)</label>
+          <input name="selector" placeholder="Ej: h2 a, .price, div.card" />
+        </div>
+      </div>
+
+      <button type="submit">Ejecutar scraping</button>
+
+      <div class="tips">
+        <strong>Ejemplos de selector:</strong>
+        <span class="chip">h1</span>
+        <span class="chip">h2 a</span>
+        <span class="chip">a[href]</span>
+        <span class="chip">.card .title</span>
+      </div>
+    </form>
+
+    <div class="card">
+      <h2>Buenas prácticas (PPP)</h2>
+      <ul class="muted">
+        <li>Usa páginas públicas (sin login). Algunos sitios bloquean scraping (antibots).</li>
+        <li>Trabaja con timeouts y límites de extracción (esta app ya los incluye).</li>
+        <li>Guarda evidencias: historial, logs, exportación CSV y capturas de pantalla.</li>
+      </ul>
+    </div>
+
+    <p class="footer muted">FastAPI + Docker + SQLite | AWS EC2</p>
+  </div>
+</body>
+</html>

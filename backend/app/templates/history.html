@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Historial - Scraper PPP</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h1>Historial</h1>
+      <div class="actions">
+        <a class="linkbtn" href="/scraping">Nuevo</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="muted">Últimas ejecuciones (guardadas en SQLite). Ideal para evidencias de prácticas.</p>
+
+      {% if runs|length == 0 %}
+        <p class="muted">Aún no hay ejecuciones registradas.</p>
+      {% else %}
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Fecha (UTC)</th>
+              <th>URL</th>
+              <th>Modo</th>
+              <th>Items</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for r in runs %}
+            <tr>
+              <td>{{ r.id }}</td>
+              <td>{{ r.created_at }}</td>
+              <td class="wrap">{{ r.url }}</td>
+              <td>{{ r.mode }}</td>
+              <td>{{ r.items_count }}</td>
+              <td>{{ r.status }}</td>
+              <td>
+                <a href="/history/{{ r.id }}">Ver</a>
+                {% if r.id %}
+                  &nbsp;|&nbsp;<a href="/export/{{ r.id }}.csv">CSV</a>
+                {% endif %}
+                <form method="post" action="/history/{{ r.id }}/delete" style="display:inline;">
+                  <button class="danger" type="submit">Borrar</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </div>
+
+    <p class="footer muted">FastAPI + SQLite + Docker</p>
+  </div>
+</body>
+</html>
